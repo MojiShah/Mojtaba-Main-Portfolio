@@ -1,0 +1,29 @@
+# JavaScript
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local databases and private media
+*.sqlite3
+private_media/
+
+# Logs
+*.log
+
+# Operating systems
+.DS_Store
+Thumbs.db
