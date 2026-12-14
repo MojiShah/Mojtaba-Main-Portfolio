@@ -1,0 +1,20 @@
+{
+    "Metadata": {
+        "title": "Mojtaba Charchian | Full-Stack Developer",
+        "description": "Personal portfolio of Mojtaba Charchian, focused on software engineering and full-stack web development."
+    },
+    "Language": {
+        "label": "Website language"
+    },
+    "Hero": {
+        "eyebrow": "ENGINEERING & SOFTWARE DEVELOPMENT",
+        "greeting": "Hello, I'm",
+        "name": "Mojtaba Charchian",
+        "role": "Full-Stack Developer",
+        "description": "I build modern web applications by combining engineering principles, software development and thoughtful user experiences.",
+        "education": "M.Sc. in Electrical Engineering",
+        "specialization": "field and wave communication engineering",
+        "github": "Explore my GitHub",
+        "imageAlt": "Portrait of Mojtaba Charchian"
+    }
+}
