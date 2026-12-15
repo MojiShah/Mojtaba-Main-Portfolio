@@ -16,5 +16,11 @@
         "specialization": "field and wave communication engineering",
         "github": "Explore my GitHub",
         "imageAlt": "Portrait of Mojtaba Charchian"
+    },
+    "Theme": {
+        "label": "Color theme",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
     }
 }

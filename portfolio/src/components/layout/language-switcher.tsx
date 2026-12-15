@@ -3,6 +3,7 @@ import { Globe } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { routing, type locale } from "@/i18n/routing";
+import { cn } from "cn";
 
 const languageNames: Record<locale, string> = {
     en: "English",
@@ -17,11 +18,11 @@ export function LanguageSwitcher() {
     return (
         <nav
             aria-label={t("label")}
-            className="flex flex-wrap items-center gap-2"
+            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-card p-1"
         >
             <Globe
                 size={18}
-                className="text-zinc-400"
+                className="mx-2 shrink-0 text-muted-foreground"
                 aria-hidden="true"
             />
 
@@ -36,13 +37,13 @@ export function LanguageSwitcher() {
                         lang={language}
                         hrefLang={language}
                         aria-current={isActive ? "page" : undefined}
-                        className={`rounded-lg px-3 py-2 text-sm
-                                        transition-colors focus-visible:outline-2
-                                        focus-visible:outline-teal-400
-                                        ${isActive
-                                ? "bg-teal-400 font-semibold text-zinc-950"
-                                : "text-zinc-400 hover:bg-zinc-800 hover:text-white"
-                            }`}
+                        className={cn(
+                            "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                            "focus-visible:outline-2 focus-visible:outline-ring",
+                            isActive
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                        )}
                     >
                         {languageNames[language]}
                     </Link>
