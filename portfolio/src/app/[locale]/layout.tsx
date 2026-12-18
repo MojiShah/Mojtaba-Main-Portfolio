@@ -24,7 +24,7 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
-export async function generateMetaData({ params }: Pick<TLayoutProps, "params">): Promise<Metadata> {
+export async function generateMetadata({ params }: Pick<TLayoutProps, "params">): Promise<Metadata> {
   const { locale } = await params;
 
   if (!hasLocale(routing.locales, locale))
