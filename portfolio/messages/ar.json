@@ -22,5 +22,20 @@
     "light": "فاتح",
     "dark": "داكن",
     "system": "النظام"
+  },
+  "Navigation": {
+    "home": "الرئيسية",
+    "contact": "تواصل",
+    "github": "GitHub",
+    "menu": "قائمة الموقع",
+    "label": "التنقل الرئيسي",
+    "skipToContent": "انتقل إلى المحتوى الرئيسي"
+  },
+  "Footer": {
+    "tagline": "الهندسة، البرمجيات، الابتكار.",
+    "contactTitle": "لنبقَ على تواصل",
+    "contactDescription": "اطّلع على مشاريعي وتواصل معي عبر GitHub.",
+    "copyright": "جميع الحقوق محفوظة.",
+    "credit": "تصميم وتطوير مجتبى تشرشيان."
   }
 }
