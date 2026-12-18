@@ -19,7 +19,7 @@ export function Header() {
         {t("skipToContent")}
       </a>
 
-      <Container className="flex flex-col md:flex-row md:justify-between md:items-center gap-2 p-4">
+      <Container className="flex flex-col gap-1 py-1.5 md:flex-row md:justify-between md:items-center md:gap-3 md:py-3">
         <div className="flex items-center justify-between lg:contents">
             {/* Brand */}
             <Logo />

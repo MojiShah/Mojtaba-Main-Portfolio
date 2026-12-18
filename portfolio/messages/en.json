@@ -29,7 +29,8 @@
     "github": "GitHub",
     "menu": "Navigation menu",
     "label": "Main navigation",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to top"
   },
   "Footer": {
     "tagline": "Engineering. Software. Innovation.",

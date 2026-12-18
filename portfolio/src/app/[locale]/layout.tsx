@@ -10,6 +10,8 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { ScrollToTop } from "@/components/shared/scroll-to-top";
+
 
 /* Local fonts */
 import "@fontsource-variable/geist";
@@ -20,7 +22,7 @@ import "@fontsource-variable/noto-sans-arabic";
 import "../globals.css";
 
 type TLayoutProps = Readonly<{
-children: ReactNode;
+  children: ReactNode;
   params: Promise<{locale: string;}>;
 }>;
 
@@ -58,15 +60,15 @@ export default async function LocaleLayout({children,params,}: TLayoutProps) {
             disableTransitionOnChange
             storageKey="moji-theme"
           >
-            <div className="flex min-h-screen flex-col">
+            <div id="page-top" tabIndex={-1} className="flex min-h-screen flex-col outline-none supports-[height:100dvh]:min-h-dvh">
               <Header />
 
-              <main id="main-content" tabIndex={-1} className="flex-1">
+              <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col scroll-mt-24">
                 {children}
               </main>
-
-              <Footer />
             </div>
+            <Footer />
+            <ScrollToTop />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
