@@ -104,17 +104,17 @@ export function HeroSection() {
                     <div className="relative">
                         <div
                             aria-hidden="true"
-                            className="absolute -inset-2 rounded-[2rem] bg-linear-to-br from-primary/25 via-muted to-transparent"
+                            className="absolute -inset-2 rounded-full bg-linear-to-br from-primary/25 via-muted to-transparent"
                         />
 
-                        <div className="relative aspect-4/5 overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-xl">
+                        <div className="relative aspect-4/5 overflow-hidden rounded-full border border-border bg-card shadow-xl">
                             <Image
                                 src="/images/mojtaba-portrait.png"
                                 alt={t("imageAlt")}
                                 fill
-                                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 384px, 448px"
+                                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 384px, 348px"
                                 preload
-                                className="object-cover"
+                                className="object-contain"
                             />
                         </div>
                     </div>

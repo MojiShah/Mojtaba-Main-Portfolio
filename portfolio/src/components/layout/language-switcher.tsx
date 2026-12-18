@@ -38,7 +38,7 @@ export function LanguageSwitcher() {
                         hrefLang={language}
                         aria-current={isActive ? "page" : undefined}
                         className={cn(
-                            "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                            "rounded-lg px-3 py-2 text-xs md:text-sm font-medium transition-colors",
                             "focus-visible:outline-2 focus-visible:outline-ring",
                             isActive
                             ? "bg-primary text-primary-foreground"

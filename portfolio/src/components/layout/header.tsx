@@ -11,7 +11,7 @@ export function Header() {
 
   return (
     <header
-      className="relative z-50 border-b border-border bg-background/85 backdrop-blur-xl lg:sticky lg:top-0">
+      className="z-50 border-b border-border bg-background/45 backdrop-blur-xl sticky top-0">
       {/* Accessibility shortcut */}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:inset-s-4 
         focus:top-2 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -19,18 +19,20 @@ export function Header() {
         {t("skipToContent")}
       </a>
 
-      <Container className="grid grid-cols-[1fr_auto] items-center gap-3 py-3 lg:grid-cols-[auto_1fr_auto]">
-        {/* Brand */}
-        <Logo />
-        {/* Main navigation */}
-        <SiteNavigation />
+      <Container className="flex flex-col md:flex-row md:justify-between md:items-center gap-2 p-4">
+        <div className="flex items-center justify-between lg:contents">
+            {/* Brand */}
+            <Logo />
+            {/* Main navigation */}
+            <SiteNavigation />
+        </div>
         {/* Global controls */}
-        <div className="col-span-2 flex flex-wrap items-center gap-2 lg:col-span-1 lg:justify-end">
+        <div className="flex flex-nowrap items-center justify-between gap-2 sm:justify-end lg:gap-3">
             <LanguageSwitcher />
             <ThemeSwitcher />
         </div>
       </Container>
-      
+
     </header>
   );
 }
