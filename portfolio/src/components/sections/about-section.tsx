@@ -1,11 +1,11 @@
-import { Code2, Radio  } from "lucide-react";
+import { Code2, Braces } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Container } from "@/components/shared/container";
 
 const areas = [
   {key: "web",Icon: Code2,},
-  {key: "electronics",Icon: Radio,},
+  {key: "electronics",Icon: Braces,},
 ] as const;
 
 export function AboutSection() {

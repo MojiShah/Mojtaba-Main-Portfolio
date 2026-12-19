@@ -22,7 +22,7 @@ export function HeroSection() {
 
   return (
     <section aria-labelledby="hero-heading" 
-      className="relative isolate items-center min-h-[calc(100dvh-var(--header-height))] overflow-clip">
+      className="relative isolate flex items-center min-h-[calc(100dvh-var(--header-height))] overflow-clip">
       {/* Decorative background */}
       <div
         aria-hidden="true"
@@ -115,7 +115,7 @@ export function HeroSection() {
           {/* Technology stack */}
           <div className="mt-(--hero-gap) flex flex-wrap justify-center gap-1.5 lg:mt-7 lg:justify-start lg:gap-2">
             {technologies.map((technology) => (
-              <Badge key={technology} variant="secondary" dir="ltr" className="h-auto rounded-fullpx-2.5 py-0.5lg:px-3 lg:py-1">
+              <Badge key={technology} variant="secondary" dir="ltr" className="h-auto rounded-full px-2.5 py-0.5lg:px-3 lg:py-1">
                 {technology}
               </Badge>
             ))}

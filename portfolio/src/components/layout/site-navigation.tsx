@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";;
+import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
