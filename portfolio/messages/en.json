@@ -31,7 +31,8 @@
     "label": "Main navigation",
     "skipToContent": "Skip to content",
     "backToTop": "Back to top",
-    "about": "About me"
+    "about": "About me",
+    "skills": "Technical skills"
   },
   "Footer": {
     "tagline": "Engineering. Software. Innovation.",
@@ -51,6 +52,20 @@
     "electronics": {
       "title": "Engineering software",
       "body": "Before moving into web development, I processed signals with MATLAB and Python and wrote C code for AVR and STM32 microcontrollers."
+    }
+  },
+  "Skills": {
+    "frontend": {
+      "title": "Frontend",
+      "example": "I built this site in three languages with both right-to-left and left-to-right layouts."
+    },
+    "backend": {
+      "title": "Backend and data",
+      "example": "In Divaro, I connected the listing form to the API so users can submit details and photos together."
+    },
+    "quality": {
+      "title": "Testing and tools",
+      "example": "I wrote automated tests for the user model and admin panel in an e-commerce project."
     }
   }
 }
