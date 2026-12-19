@@ -21,10 +21,8 @@ export function HeroSection() {
   const t = useTranslations("Hero");
 
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="relative isolate flex flex-1 items-center overflow-clip"
-    >
+    <section aria-labelledby="hero-heading" 
+      className="relative isolate items-center min-h-[calc(100dvh-var(--header-height))] overflow-clip">
       {/* Decorative background */}
       <div
         aria-hidden="true"
@@ -40,14 +38,16 @@ export function HeroSection() {
         {/* Introduction */}
         <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           <Badge variant="outline"
-            className="mb-1 h-auto max-w-full whitespace-normal border-primary/25 bg-primary/5 px-3 py-1 text-primary lg:mb-5"
+            className="mb-1 h-auto max-w-full whitespace-normal border-primary/25 
+            bg-primary/5 px-3 py-1 text-primary lg:mb-5"
           >
             {t("eyebrow")}
           </Badge>
 
           <p className=" text-base text-muted-foreground lg:mb-2 lg:text-xl">{t("greeting")}</p>
           <h1 id="hero-heading"
-            className="text-[clamp(1.5rem,8vw,2.25rem)] font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl"
+            className="text-[clamp(1.5rem,8vw,2.25rem)] font-bold leading-tight 
+            text-foreground sm:text-5xl lg:text-6xl"
           >
             {t("name")}
           </h1>

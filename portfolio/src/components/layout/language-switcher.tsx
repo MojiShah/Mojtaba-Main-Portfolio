@@ -22,7 +22,7 @@ export function LanguageSwitcher() {
         >
             <Globe
                 size={18}
-                className="mx-2 shrink-0 text-muted-foreground"
+                className="mx-2 hidden shrink-0 text-muted-foreground sm:block"
                 aria-hidden="true"
             />
 
@@ -36,16 +36,18 @@ export function LanguageSwitcher() {
                         locale={language}
                         lang={language}
                         hrefLang={language}
+                        aria-label={languageNames[language]}
                         aria-current={isActive ? "page" : undefined}
                         className={cn(
                             "rounded-lg px-3 py-2 text-xs md:text-sm font-medium transition-colors",
                             "focus-visible:outline-2 focus-visible:outline-ring",
                             isActive
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                                ? "bg-primary text-primary-foreground"
+                                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                         )}
                     >
-                        {languageNames[language]}
+                        <span dir="ltr" className="sm:hidden">{language.toUpperCase()}</span>
+                        <span className="hidden sm:inline">{languageNames[language]}</span>
                     </Link>
                 );
             })}

@@ -30,7 +30,8 @@
     "menu": "Navigation menu",
     "label": "Main navigation",
     "skipToContent": "Skip to content",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "about": "About me"
   },
   "Footer": {
     "tagline": "Engineering. Software. Innovation.",
@@ -38,5 +39,18 @@
     "contactDescription": "Explore my work and connect with me on GitHub.",
     "copyright": "All rights reserved.",
     "credit": "Designed & developed by Mojtaba Charchian."
+  },
+  "About": {
+  "title": "From circuit design to web development",
+  "intro": "I’m a full-stack developer based in Tehran. I build interfaces with React and Next.js and use Django and PostgreSQL to manage application logic and data.",
+  "contact": "Get in touch",
+  "web": {
+    "title": "Web development",
+    "body": "For Divaro, I built the listing form, image uploads, data storage and the photo gallery on each listing page."
+  },
+  "electronics": {
+    "title": "Electronics and telecommunications",
+    "body": "I helped design and build an active RFID system and built a wideband low-noise amplifier for my master’s thesis."
   }
+}
 }

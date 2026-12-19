@@ -62,7 +62,6 @@ export default async function LocaleLayout({children,params,}: TLayoutProps) {
           >
             <div id="page-top" tabIndex={-1} className="flex min-h-screen flex-col outline-none supports-[height:100dvh]:min-h-dvh">
               <Header />
-
               <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col scroll-mt-24">
                 {children}
               </main>

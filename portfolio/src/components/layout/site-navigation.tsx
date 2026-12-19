@@ -2,20 +2,20 @@
 
 import { useId, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";;
 
-import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navigationItems = [
   { href: "/", key: "home" },
+  { href: "#about", key: "about",},
   { href: "/#contact", key: "contact" },
 ] as const;
 
 export function SiteNavigation() {
+  const locale = useLocale();
   const t = useTranslations("Navigation");
-
   const [isOpen, setIsOpen] = useState(false);
 
   const menuId = useId();
@@ -62,12 +62,12 @@ export function SiteNavigation() {
         )}
       >
         {navigationItems.map((item) => (
-            <Link key={item.key} href={item.href} onClick={closeMenu}
+            <a key={item.key} href={`/${locale}${item.href}`} onClick={closeMenu}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground
                 transition-colors hover:bg-accent hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
             >
                 {t(item.key)}
-            </Link>
+            </a>
         ))}
 
         <a href="https://github.com/MojiShah" target="_blank" rel="noopener noreferrer" onClick={closeMenu}
