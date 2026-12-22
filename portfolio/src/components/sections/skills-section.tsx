@@ -22,7 +22,7 @@ export function SkillsSection() {
     <section id="skills" aria-labelledby="skills-title" className="scroll-mt-(--header-height) border-t py-14 lg:py-24">
       <Container>
         {/* Section title */}
-        <h2 id="skills-title" className="text-3xlfont-boldlg:text-4xl">{nav("skills")}</h2>
+        <h2 id="skills-title" className="text-3xl font-boldlg:text-4xl">{nav("skills")}</h2>
         {/* Skill groups */}
         <ul className="mt-8 divide-y border-y">
           {groups.map(({ key, tools }) => (
