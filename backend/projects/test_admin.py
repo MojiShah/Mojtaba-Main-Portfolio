@@ -87,6 +87,7 @@ class AdminTests(TestCase):
         password = token_urlsafe(24)
         self.owner.set_password(password)
         self.owner.save()
+        
         browser = Client(enforce_csrf_checks=True,)
         login = reverse("admin:login")
         browser.get(login)
