@@ -23,12 +23,21 @@ class HealthTests(APITestCase):
         secret = "private database details"
         db.cursor.side_effect = OperationalError(secret)
         response = self.client.get(self.url)
+        db.cursor.assert_called_once()
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json(),{"status": "unavailable"},)
         self.assertNotIn(secret,response.content.decode(),)
 
     def test_post_is_rejected(self):
         response = self.client.post(self.url,{},format="json",)
+        self.assertEqual(response.status_code, 405)
+        
+    def test_put_is_rejected(self):
+        response = self.client.put(self.url,{},format="json",)
+        self.assertEqual(response.status_code, 405)
+
+    def test_patch_is_rejected(self):
+        response = self.client.put(self.url,{},format="json",)
         self.assertEqual(response.status_code, 405)
 
     def test_delete_is_rejected(self):

@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     
     # Local apps
     "core",
+    "projects.apps.ProjectsConfig",
 ]
 
 MIDDLEWARE = [
