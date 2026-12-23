@@ -32,7 +32,7 @@ paths:
                   value:
                     status: unavailable
           description: ''
-  /api/v1/public{language}/projects/{slug}/:
+  /api/v1/public/{language}/projects/{slug}/:
     get:
       operationId: v1_public_projects_retrieve
       parameters:

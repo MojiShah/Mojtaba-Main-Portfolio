@@ -120,4 +120,25 @@ class PublicProjectTests(APITestCase):
         self.project.private_notes = "CHANGED"
         self.project.save()
         self.assertEqual(self.client.get(self.url).status_code,200,)
+        
+    #     عملیات	پاسخ مورد انتظار
+    # مشاهده آدرس اولیه	200
+    # تغییر Slug	بازگشت به Draft
+    # مشاهده آدرس قدیمی	404
+    # مشاهده آدرس جدید قبل از تأیید	404
+    # مشاهده آدرس جدید بعد از تأیید	200
+    def test_slug_change_resets_approval(self):
+        self.assertEqual(self.client.get(self.url).status_code,200,)
+        self.project.slug = "divaro-new"
+        self.project.save(update_fields=["slug", "updated_at"],)
+        self.fa.refresh_from_db()
+        self.assertEqual(self.fa.publication_status,PublicationStatus.DRAFT,)
+        
+        new_url = reverse("public-project-detail",args=["fa", self.project.slug],)
+        self.assertEqual(self.client.get(self.url).status_code,404,)
+        self.assertEqual(self.client.get(new_url).status_code,404,)
+
+        self.fa.publication_status = PublicationStatus.APPROVED
+        self.fa.save(update_fields=["publication_status","updated_at",],)
+        self.assertEqual(self.client.get(new_url).status_code,200,)
 
