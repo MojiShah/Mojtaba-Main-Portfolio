@@ -3,6 +3,7 @@ from django.db import IntegrityError, transaction
 
 from .models import (
     Language,
+    Priority,
     Project,
     ProjectTranslation,
     PublicationStatus,
@@ -71,6 +72,23 @@ class ProjectTests(TestCase):
         fa = self.translate(Language.FA)
         self.project.delete()
         self.assertFalse(ProjectTranslation.objects.filter(pk=fa.pk,).exists())
+        
+    def test_project_default_values(self):
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.status,WorkStatus.PLANNED,)
+        self.assertEqual(self.project.priority,Priority.NORMAL,)
+        self.assertEqual(self.project.private_notes,"",)
+
+
+    def test_same_language_for_different_projects(self):
+        self.translate(Language.FA)
+        other = Project.objects.create(slug="online-tech",)
+        other.translation.create(language=Language.FA,title="آنلاین تک",summary="معرفی فروشگاه در پورتفولیو",)
+        persian_entries = ProjectTranslation.objects.filter(language=Language.FA,)
+        self.assertCountEqual(
+            persian_entries.values_list("project_id",flat=True,),
+            [self.project.pk, other.pk],
+        )
         
 
 
