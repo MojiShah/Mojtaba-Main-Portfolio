@@ -45,10 +45,8 @@ class ProjectTests(TestCase):
     def test_approval_is_per_language(self):
         fa = self.translate(Language.FA)
         en = self.translate(Language.EN)
-
         fa.publication_status = PublicationStatus.APPROVED
         fa.save()
-
         fa.refresh_from_db()
         en.refresh_from_db()
         
