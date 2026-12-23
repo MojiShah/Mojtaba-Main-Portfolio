@@ -56,3 +56,10 @@ class TaskTests(TestCase):
     def test_invalid_status(self):
         with self.assertRaises(IntegrityError),transaction.atomic():
             self.project.tasks.create(title="A",status="invalid")
+            
+    def test_project_progress_is_75_percent(self):
+        for title in ("A", "B", "C"):
+            self.project.tasks.create(title=title,status=TaskStatus.DONE,)
+
+        self.project.tasks.create(title="D",status=TaskStatus.IN_PROGRESS,)
+        self.assertEqual(project_progress(self.project),75)
