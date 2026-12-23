@@ -32,6 +32,37 @@ paths:
                   value:
                     status: unavailable
           description: ''
+  /api/v1/public{language}/projects/{slug}/:
+    get:
+      operationId: v1_public_projects_retrieve
+      parameters:
+      - in: path
+        name: language
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Portfolio
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicProject'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+          description: ''
 components:
   schemas:
     Health:
@@ -41,6 +72,43 @@ components:
           $ref: '#/components/schemas/StatusEnum'
       required:
       - status
+    NotFound:
+      type: object
+      properties:
+        detail:
+          type: string
+          readOnly: true
+      required:
+      - detail
+    PublicProject:
+      type: object
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        language:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        summary:
+          type: string
+          readOnly: true
+        live_url:
+          readOnly: true
+          oneOf:
+          - type: string
+            format: uri
+          - type: string
+            maxLength: 0
+      required:
+      - language
+      - live_url
+      - slug
+      - summary
+      - title
     StatusEnum:
       enum:
       - ok
