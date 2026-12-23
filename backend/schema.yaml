@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Moji Portfolio API
+  version: 1.0.0
+paths:
+  /api/v1/health/:
+    get:
+      operationId: v1_health_retrieve
+      summary: Check database connectivity
+      tags:
+      - System
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              examples:
+                Healthy:
+                  value:
+                    status: ok
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              examples:
+                Unavailable:
+                  value:
+                    status: unavailable
+          description: ''
+components:
+  schemas:
+    Health:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+      required:
+      - status
+    StatusEnum:
+      enum:
+      - ok
+      - unavailable
+      type: string
+      description: |-
+        * `ok` - ok
+        * `unavailable` - unavailable
