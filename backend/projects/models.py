@@ -26,6 +26,7 @@ class PublicationStatus(models.TextChoices):
 
 class Project(models.Model):
     slug = models.SlugField(max_length=100,unique=True)
+    live_url = models.URLField(max_length=500,blank=True,default="",)
     status = models.CharField(
         max_length=20,
         choices=WorkStatus.choices,
@@ -79,9 +80,9 @@ class ProjectTranslation(models.Model):
             ),
         ]
         
-        def __str__(self):
-            return (
-                f"{self.project_id} / " 
-                f"{self.language} / "
-                f"{self.title}"
-            )
+    def __str__(self):
+        return (
+            f"{self.project_id} / " 
+            f"{self.language} / "
+            f"{self.title}"
+        )
